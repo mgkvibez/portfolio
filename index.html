@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Oogwu — Software, AI/ML Engineer</title>
+<meta name="description" content="Michael Oogwu builds developer tooling that catches expensive failures before they ship: CI diagnostics, migration and dependency safety, and agent orchestration.">
+<meta property="og:title" content="Michael Oogwu — Software, AI/ML Engineer">
+<meta property="og:description" content="Developer tooling, CI diagnostics, agent systems. Python, TypeScript, Go.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%2314140f'/><text x='50' y='70' font-family='Georgia,serif' font-size='58' fill='%23fbfbf9' text-anchor='middle'>M</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Michael Oogwu</h1>
+    <p class="lede">Software, AI/ML engineer. I build the tooling that catches expensive failures before they ship.</p>
+    <ul class="contact">
+      <li><a href="mailto:michaeloogwu58@gmail.com">michaeloogwu58@gmail.com</a></li>
+      <li><a href="tel:+2349078846050">+234 907 884 6050</a></li>
+      <li>Nigeria</li>
+      <li><a href="https://github.com/mgkvibez" rel="me">GitHub</a></li>
+      <li><a href="https://x.com/mgkvibez" rel="me">X</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section aria-labelledby="about">
+      <h2 id="about"><span class="num">01</span>About</h2>
+      <div class="prose">
+        <p>
+          I write software that fails loudly and early, in the places where failure is expensive: a migration
+          that locks a production table, a lockfile change nobody read, a CI log where the real error is buried
+          nine hundred lines above the one that turned the build red.
+        </p>
+        <p>
+          Most of what I build is developer tooling, and most of it exists because I hit the problem first.
+          <a href="https://github.com/mgkvibez/ci-whisper">ci-whisper</a> reads a failed build and returns the
+          first real error with its causal chain.
+          <a href="https://github.com/mgkvibez/migsafe">migsafe</a> refuses to let a
+          <code>CREATE INDEX CONCURRENTLY</code> inside a transaction reach production.
+          <a href="https://github.com/mgkvibez/depdrift">depdrift</a> tells you what a dependency bump actually changed.
+        </p>
+        <p>
+          I work mostly in Python and TypeScript, contribute upstream in Go, and read the source before I have an
+          opinion about it. When a bug turns out to be someone else's, I send the diagnosis and the test that
+          proves it rather than a complaint.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="work">
+      <h2 id="work"><span class="num">02</span>Selected work</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3><a href="https://github.com/mgkvibez/ci-whisper">ci-whisper</a></h3>
+          <p class="tags">Python · open source</p>
+        </div>
+        <p class="entry-body">
+          Reads a failed CI log and returns the first real error with its causal chain, instead of the last line
+          that happened to fail. Built for the moment a build goes red and the useful part is a thousand lines up.
+        </p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3><a href="https://github.com/mgkvibez/migsafe">migsafe</a></h3>
+          <p class="tags">Python · open source</p>
+        </div>
+        <p class="entry-body">
+          Static analysis for PostgreSQL migrations: flags the statements that lock a live table before they ship.
+          Models transaction state per file, including <code>COMMIT</code>, <code>ROLLBACK</code>, savepoints and
+          <code>AND CHAIN</code>, so a concurrent index built after an early commit is not reported as doomed.
+        </p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3><a href="https://github.com/mgkvibez/depdrift">depdrift</a></h3>
+          <p class="tags">Python · open source</p>
+        </div>
+        <p class="entry-body">
+          Diffs two lockfiles and reports what actually moved, what it means for the application, and the risk of
+          each change. Emits SARIF for code-scanning pipelines, with Windows path handling done properly rather than
+          assumed.
+        </p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Tinda</h3>
+          <p class="tags">TypeScript · product</p>
+        </div>
+        <p class="entry-body">
+          A security-first marketplace. Dispute resolution with evidence, session management with remote revocation,
+          an audit log across every security action, automatic account freeze on repeated scam signals, escrow-backed
+          offers, and severity-tagged security notifications.
+        </p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Fast-Dev</h3>
+          <p class="tags">TypeScript · product</p>
+        </div>
+        <p class="entry-body">
+          A fork of bolt.diy rebuilt around a runtime adapter layer and WebContainer execution, with upstream
+          synchronisation that preserves the architecture instead of flattening it.
+        </p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>
+            <a href="https://github.com/mgkvibez/standalone-webcontainer">standalone-webcontainer</a> ·
+            <a href="https://github.com/mgkvibez/elfwasm">elfwasm</a>
+          </h3>
+          <p class="tags">TypeScript · open source</p>
+        </div>
+        <p class="entry-body">
+          A browser-native Node.js runtime with an in-memory POSIX VFS and service-worker execution, and a user-mode
+          ELF/ARM64-to-WASM translator with Linux syscall shims. The two together are an argument that the browser is
+          a real execution target, not a viewer.
+        </p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3><a href="https://github.com/mgkvibez/agentic-harness-orchestrator">agentic-harness-orchestrator</a></h3>
+          <p class="tags">Python · open source</p>
+        </div>
+        <p class="entry-body">
+          Routes each sub-task to the model that suits it, built from scratch rather than wrapped around a framework,
+          so the routing policy is visible and testable.
+        </p>
+      </article>
+    </section>
+
+    <section aria-labelledby="upstream">
+      <h2 id="upstream"><span class="num">03</span>Upstream</h2>
+      <p class="section-note">Diagnoses and patches sent to other people's projects, where the outcome is checkable.</p>
+
+      <ul class="list">
+        <li>
+          <a href="https://github.com/firsttris/vscode-jest-runner/pull/546">vscode-jest-runner</a>
+          <span class="detail">Traced a silent <code>npx</code> fallback to the swallowed resolution error on pnpm
+          layouts, and proposed the node_modules walk and lockfile-aware fallback. Shipped by the maintainer the same
+          day, citing the diagnosis.</span>
+        </li>
+        <li>
+          <a href="https://github.com/Rain-kl/OpenFlare/issues/77">OpenFlare</a>
+          <span class="detail">Reported that a 5xx on a write loses the unknown-outcome marker, so a retry can
+          duplicate the write. Fixed in v4.3.2, which extended the marker to 5xx, 408 and 429 and added idempotency keys.</span>
+        </li>
+        <li>
+          <a href="https://github.com/Enderfga/claw-orchestrator/pull/199">claw-orchestrator</a>
+          <span class="detail">Added pause-time message-loss counters to the Autoloop status, so dropped messages
+          show up in the status an operator reads rather than only in an error event. Merged.</span>
+        </li>
+        <li>
+          <a href="https://github.com/viewflow/viewflow/issues/542">viewflow</a>
+          <span class="detail">Independently verified a deferred-field fix across Django 5.2 and django-fsm 5.0.1 with
+          a reproduction, credited in the closing note.</span>
+        </li>
+        <li>
+          <a href="https://github.com/mrwadams/attackgen/issues/208">attackgen</a>
+          <span class="detail">Specified where a Definitions section belongs across five prompt templates; implemented
+          and closed as completed.</span>
+        </li>
+        <li>
+          <a href="https://github.com/xiaYuTian11/maskit/pull/55">maskit</a>
+          <span class="detail">Opened a regression suite pinning the streaming mask/restore path at chunk boundaries:
+          splits at every byte position, channel isolation between text and tool arguments, verbatim flush of an
+          unfinished partial.</span>
+        </li>
+        <li>
+          <a href="https://github.com/kubernetes-sigs/controller-runtime/pull/3650">controller-runtime</a>
+          <span class="detail">Test-only PR pinning the <code>MaxConcurrentReconciles</code> clamp in
+          <code>NewUnmanaged</code>, verified by deleting the clamp and watching the test fail.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills"><span class="num">04</span>Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt>
+        <dd>Python, TypeScript / JavaScript, Go, SQL, Rust (working knowledge)</dd>
+        <dt>AI / ML</dt>
+        <dd>Agent orchestration and tool-calling loops, LLM routing across providers, NER and OCR pipelines, evaluation harnesses</dd>
+        <dt>Backend</dt>
+        <dd>REST and webhook services, idempotency and exactly-once delivery, PostgreSQL, Supabase, Prisma, session lifecycle</dd>
+        <dt>Security</dt>
+        <dd>Threat modelling, OSINT and reconnaissance, HTTP and proxy inspection, secrets and PII redaction, SARIF and static analysis</dd>
+        <dt>Platform</dt>
+        <dd>GitHub Actions, Docker, Vercel, regression-first test design, WebAssembly and service workers</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="education">
+      <h2 id="education"><span class="num">05</span>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Learn2Earn</h3>
+          <p class="tags">Current</p>
+        </div>
+        <p class="entry-body">Studying while building and maintaining the projects above, all of them public and in use.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>
+      <a href="mailto:michaeloogwu58@gmail.com">michaeloogwu58@gmail.com</a> ·
+      <a href="https://github.com/mgkvibez">github.com/mgkvibez</a>
+    </p>
+    <p class="fine">Built by hand. No template, no page builder.</p>
+  </div>
+</footer>
+
+</body>
+</html>
