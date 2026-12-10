@@ -15,8 +15,13 @@ npx serve .
 
 ## Deploy
 
-Hosted on Vercel as a static site. `vercel.json` sets clean URLs, a short cache
-for the stylesheet, and three security headers.
+Hosted on Vercel as a static site, connected to this repository, so a push to
+`main` goes to production on its own.
+
+Live: https://portfolio-michaelfx.vercel.app
+
+`vercel.json` sets clean URLs, a short cache for the stylesheet, and three
+security headers. A manual deploy is still possible:
 
 ```bash
 vercel --prod
